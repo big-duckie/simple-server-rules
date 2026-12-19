@@ -1,0 +1,14 @@
+{{#tags}}
+{{#if @first}}
+## What's Changed
+{{#commits}}
+* {{{messageTitle}}} ([{{subString hash 0 7}}](https://git.bigduckie.dev/big-duckie/simple-server-rules/commit/{{hashFull}}))
+{{/commits}}
+
+{{#if (previousTagName .)}}
+**Full Changelog**: [{{previousTagName .}}...{{name}}](https://git.bigduckie.dev/big-duckie/simple-server-rules/compare/{{previousTagName .}}...{{name}})
+{{else}}
+**Full Changelog**: [{{name}}](https://git.bigduckie.dev/big-duckie/simple-server-rules/commits/tag/{{name}})
+{{/if}}
+{{/if}}
+{{/tags}}

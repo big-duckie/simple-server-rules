@@ -3,6 +3,8 @@ plugins {
     id 'architectury-plugin' version '3.5-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.4.3' apply false
     id 'co.uzzu.dotenv.gradle' version '4.0.0'
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
+    id "se.bjurr.gitchangelog.git-changelog-gradle-plugin" version "3.4.2"
 }
 
 architectury {
@@ -13,6 +15,14 @@ allprojects {
     group = rootProject.maven_group
     version = rootProject.mod_version
 }
+
+def giteaUrl = "https://git.bigduckie.dev"
+def giteaRepository = "big-duckie/simple-server-rules"
+def giteaToken = env.fetchOrNull("GITEA_TOKEN")
+def modrinthProjectId = "AGzWaerZ"
+def modrinthToken = env.fetchOrNull("MODRINTH_TOKEN")
+def releaseTag = rootProject.version.toString()
+def minecraftVersion = rootProject.minecraft_version.toString()
 
 subprojects {
     apply plugin: 'dev.architectury.loom'
@@ -87,8 +97,6 @@ subprojects {
     }
 
     // Configure Maven publishing.
-    def giteaToken = env.fetchOrNull("GITEA_TOKEN")
-
     publishing {
         publications {
             mavenJava(MavenPublication) {
@@ -130,4 +138,68 @@ subprojects {
             }
         }
     }
+}
+
+tasks.named("gitChangelog") {
+    group = "publishing"
+    description = "Generates the Markdown changelog for the current release."
+    file.set(layout.buildDirectory.file("changelog.md").get().asFile)
+    templateContent.set(rootProject.file("gradle/changelog.mustache").getText("UTF-8"))
+    untaggedName.set(releaseTag)
+}
+
+publishMods {
+    changelog.set(providers.fileContents(layout.buildDirectory.file("changelog.md")).asText)
+    version.set(releaseTag)
+    type = STABLE
+    dryRun.set(giteaToken == null || modrinthToken == null)
+
+    gitea {
+        file project(":fabric")
+        additionalFile project(":neoforge")
+        host(new URI(giteaUrl))
+        repository.set(giteaRepository)
+        commitish.set("main")
+        tagName.set(releaseTag)
+        if (giteaToken != null) {
+            accessToken.set(giteaToken)
+        }
+    }
+
+    modrinth("modrinthFabric") {
+        file project(":fabric")
+        projectId.set(modrinthProjectId)
+        minecraftVersions.add(minecraftVersion)
+        modLoaders.add("fabric")
+        requires("fabric-api")
+        if (modrinthToken != null) {
+            accessToken.set(modrinthToken)
+        }
+    }
+
+    modrinth("modrinthNeoForge") {
+        file project(":neoforge")
+        projectId.set(modrinthProjectId)
+        minecraftVersions.add(minecraftVersion)
+        modLoaders.add("neoforge")
+        if (modrinthToken != null) {
+            accessToken.set(modrinthToken)
+        }
+    }
+}
+
+tasks.named("publishMods").configure {
+    dependsOn("gitChangelog")
+}
+
+tasks.named("publishGitea").configure {
+    dependsOn("gitChangelog")
+}
+
+tasks.named("publishModrinthFabric").configure {
+    dependsOn("gitChangelog")
+}
+
+tasks.named("publishModrinthNeoForge").configure {
+    dependsOn("gitChangelog")
 }
