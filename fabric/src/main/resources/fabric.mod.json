@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "simple_server_rules",
+  "version": "${version}",
+  "name": "Simple Server Rules",
+  "description": "A lightweight server and client mod that shows a rules screen before joining a server.",
+  "authors": [
+    "Big Duckie"
+  ],
+  "contact": {
+    "sources": "https://git.bigduckie.dev/big-duckie/simple-server-rules"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/simple_server_rules/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.bigduckie.simpleserverrules.fabric.SimpleServerRulesFabric"
+    ],
+    "client": [
+      "dev.bigduckie.simpleserverrules.fabric.client.SimpleServerRulesFabricClient"
+    ]
+  },
+  "mixins": [
+    "simple_server_rules.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "pico-config": ">=1.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+issueTrackerURL = "https://github.com/big-duckie/simple-server-rules"
+license = "GPL-3.0-or-later"
+
+[[mods]]
+modId = "simple_server_rules"
+version = "${version}"
+displayName = "Simple Server Rules"
+authors = "Big Duckie"
+description = '''
+A lightweight server and client mod that shows a rules screen before joining a server.
+'''
+#logoFile = ""
+
+[[dependencies.simple_server_rules]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.simple_server_rules]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.simple_server_rules]]
+modId = "pico-config"
+type = "required"
+versionRange = "[1.0.0,)"
+ordering = "BEFORE"
+side = "BOTH"
+
+[[mixins]]
+config = "simple_server_rules.mixins.json"
