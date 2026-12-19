@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
 public final class SimpleServerRulesFabricClient implements ClientModInitializer {
+    @SuppressWarnings("resource")
     @Override
     public void onInitializeClient() {
         ClientConfigurationNetworking.registerGlobalReceiver(RulesPayload.TYPE, (payload, context) ->

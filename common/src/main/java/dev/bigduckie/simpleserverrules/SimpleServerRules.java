@@ -5,7 +5,6 @@ import dev.bigduckie.simpleserverrules.config.RulesConfig;
 import dev.bigduckie.simpleserverrules.data.SavedAgreementData;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 
@@ -66,12 +65,11 @@ public final class SimpleServerRules {
     }
 
     private static Component buildNoModMessage(RulesConfig rulesConfig) {
-        MutableComponent message = Component.literal(rulesConfig.noMod)
+        return Component.literal(rulesConfig.noMod)
                 .append(Component.literal("\n"))
                 .append(Component.literal("https://modrinth.com/simple-server-rules")
                         .withStyle(style -> style.withUnderlined(true)
                                 .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,
                                         "https://modrinth.com/simple-server-rules"))));
-        return message;
     }
 }

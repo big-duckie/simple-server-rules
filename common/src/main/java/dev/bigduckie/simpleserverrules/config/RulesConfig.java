@@ -22,12 +22,15 @@ public final class RulesConfig implements Config {
     public String title = "Server Rules";
 
     @Comment("Text shown in the main content area.")
-    public String content = "By playing on this server, you agree to the following rules:\n\n"
-            + "1. Respect other players.\n"
-            + "2. No griefing, stealing, or intentional destruction.\n"
-            + "3. No offensive language or harassment.\n"
-            + "4. No cheating.\n\n"
-            + "Breaking these rules may result in a warning, temporary ban, or permanent ban.";
+    public String content = """
+            By playing on this server, you agree to the following rules:
+            
+            1. Respect other players.
+            2. No griefing, stealing, or intentional destruction.
+            3. No offensive language or harassment.
+            4. No cheating.
+            
+            Breaking these rules may result in a warning, temporary ban, or permanent ban.""";
 
     @Comment("Text shown next to the checkbox.")
     public String checkboxText = "I understand and accept these rules";
@@ -48,7 +51,7 @@ public final class RulesConfig implements Config {
     }
 
     /**
-     * Returns a SHA-256 hash of the rules content.
+     * Returns an SHA-256 hash of the rules content.
      */
     public String getHashedContent() {
         return Hashing.sha256().hashString(content, StandardCharsets.UTF_8).toString();
