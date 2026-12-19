@@ -28,7 +28,7 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.simple_server_rules]]
-modId = "pico-config"
+modId = "pico_config"
 type = "required"
 versionRange = "[1.0.0,)"
 ordering = "BEFORE"

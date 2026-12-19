@@ -37,7 +37,7 @@ dependencies {
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
 
-    implementation "dev.bigduckie.picoconfig:pico_config-neoforge:${pico_config_version}"
+    include "dev.bigduckie.picoconfig:pico_config-neoforge:${pico_config_version}"
 }
 
 processResources {
