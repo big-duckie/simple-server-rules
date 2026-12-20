@@ -51,7 +51,7 @@ public final class RulesScreen extends Screen {
 
     @Override
     protected void init() {
-        panelWidth = Math.min(PANEL_WIDTH, Math.max(40, width - SCREEN_MARGIN));
+        panelWidth = Math.clamp(width - SCREEN_MARGIN, 40, PANEL_WIDTH);
         int innerWidth = Math.max(1, panelWidth - PADDING * 2);
 
         Button acceptButton = Button.builder(acceptLabel, button -> respond(true))
@@ -72,7 +72,7 @@ public final class RulesScreen extends Screen {
         int fixedHeight = PADDING * 2 + TITLE_HEIGHT + TITLE_GAP + checkbox.getHeight()
                 + CHECKBOX_GAP + BUTTON_GAP + BUTTON_HEIGHT;
         int panelMaxHeight = Math.max(1, height - SCREEN_MARGIN);
-        int contentHeight = Math.max(1, Math.min(CONTENT_MAX_HEIGHT, panelMaxHeight - fixedHeight));
+        int contentHeight = Math.clamp(panelMaxHeight - fixedHeight, 1, CONTENT_MAX_HEIGHT);
         panelHeight = fixedHeight + contentHeight;
         panelX = (width - panelWidth) / 2;
         panelY = Math.max(0, (height - panelHeight) / 2);
