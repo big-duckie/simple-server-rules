@@ -16,7 +16,7 @@ Intended flow, not yet implemented (repo is currently template code): the server
 ## Constraints
 
 - Keep `common/` loader-neutral. Do not use Fabric or NeoForge loader classes there.
-- `pico_config` is a required dependency (`dev.bigduckie.picoconfig`, version from `pico_config_version`) and must stay declared in both mod metadata files. Fabric uses `modImplementation`; NeoForge uses `implementation`.
+- Pico Config (`dev.bigduckie.picoconfig`, version from `pico_config_version`) is a required dependency. It is Jar-in-Jar'd and bundled into the mod in both loaders via `include` in each platform `build.gradle` (Fabric `modImplementation`, NeoForge `implementation`). Keep it declared in both mod metadata files.
 - Platform modules bundle `common` via Shadow (`shadowBundle` + `remapJar` input from `shadowJar`); build jars with `remapJar`, not raw `jar`.
 - `opencode.jsonc` denies reading/editing `.env` files. `.env` is gitignored and holds `GITEA_TOKEN`, which is only needed for `publish*ToGiteaRepository` tasks.
 - `.agents/skills/plain-docs/SKILL.md` defines the required doc-comment and Markdown style.
