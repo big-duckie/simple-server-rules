@@ -21,7 +21,8 @@ def giteaRepository = "big-duckie/simple-server-rules"
 def giteaToken = env.fetchOrNull("GITEA_TOKEN")
 def modrinthProjectId = "AGzWaerZ"
 def modrinthToken = env.fetchOrNull("MODRINTH_TOKEN")
-def releaseTag = rootProject.version.toString()
+def releaseVersion = rootProject.version.toString()
+def releaseTag = "v${releaseVersion}"
 def minecraftVersion = rootProject.minecraft_version.toString()
 
 subprojects {
@@ -150,7 +151,7 @@ tasks.named("gitChangelog") {
 
 publishMods {
     changelog.set(providers.fileContents(layout.buildDirectory.file("changelog.md")).asText)
-    version.set(releaseTag)
+    version.set(releaseVersion)
     type = STABLE
     dryRun.set(giteaToken == null || modrinthToken == null)
 
