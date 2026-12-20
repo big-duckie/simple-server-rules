@@ -1,7 +1,5 @@
 package dev.bigduckie.simpleserverrules.client.screen;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
@@ -15,7 +13,6 @@ import java.util.function.Consumer;
 /**
  * Shows server rules and sends the player's answer.
  */
-@Environment(EnvType.CLIENT)
 public final class RulesScreen extends Screen {
     private static final int PANEL_WIDTH = 288;
     private static final int PADDING = 8;

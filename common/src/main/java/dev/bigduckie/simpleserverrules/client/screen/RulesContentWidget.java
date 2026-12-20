@@ -1,7 +1,5 @@
 package dev.bigduckie.simpleserverrules.client.screen;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractScrollWidget;
@@ -15,7 +13,6 @@ import java.util.List;
 /**
  * Shows wrapped, read-only text with a scrollbar.
  */
-@Environment(EnvType.CLIENT)
 public final class RulesContentWidget extends AbstractScrollWidget {
     private static final int BACKGROUND_COLOR = 0xFF8C8C8C;
     private static final int BORDER_COLOR = 0xFF373737;
