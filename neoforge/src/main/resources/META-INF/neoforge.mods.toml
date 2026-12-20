@@ -33,6 +33,3 @@ type = "required"
 versionRange = "[1.0.0,)"
 ordering = "BEFORE"
 side = "BOTH"
-
-[[mixins]]
-config = "simple_server_rules.mixins.json"

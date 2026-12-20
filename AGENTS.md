@@ -12,7 +12,6 @@ Intended flow, not yet implemented (repo is currently template code): the server
 - `fabric/`: Fabric entrypoints (`SimpleServerRulesFabric`, client-only `SimpleServerRulesFabricClient`).
 - `neoforge/`: NeoForge entrypoint (`SimpleServerRulesNeoForge`, annotated `@Mod`). No separate client entrypoint yet.
 - Mod metadata: `fabric/src/main/resources/fabric.mod.json`, `neoforge/src/main/resources/META-INF/neoforge.mods.toml`. Both expand `${version}` from `mod_version` in `gradle.properties`.
-- Mixin config is shared in `common/src/main/resources/simple_server_rules.mixins.json` with package `dev.bigduckie.simpleserverrules.mixin` (directory does not exist yet). Register new mixins in its `client` or `mixins` arrays.
 
 ## Constraints
 
