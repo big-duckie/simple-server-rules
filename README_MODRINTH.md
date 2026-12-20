@@ -2,9 +2,6 @@ Simple Server Rules shows your server rules while a player is connecting, before
 
 This really feels like a feature that Mojang should have in all versions of Minecraft.
 
-![The server rules screen with a checkbox, Accept button, and Decline button](SCREENSHOT_URL)
-<!-- Screenshot: the rules screen shown while connecting to a server, with default text, checkbox unticked, Accept button greyed out -->
-
 ## What it does
 
 - Shows players a rules screen before they have connected to the server.
