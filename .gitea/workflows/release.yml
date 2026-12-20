@@ -11,12 +11,17 @@ jobs:
   release:
     runs-on: ubuntu-22.04
     container:
-      image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
+      image: docker.gitea.com/runner-images:ubuntu-latest-slim
       options: --user root
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: microsoft
+          java-version: '21'
 
       - name: Set version from tag
         shell: bash
