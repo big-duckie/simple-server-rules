@@ -19,14 +19,13 @@ public final class RulesContentWidget extends AbstractScrollWidget {
     private static final int TEXT_COLOR = 0xFFFFFFFF;
 
     private final Font font;
-    private final int textWidth;
     private final List<FormattedCharSequence> lines;
 
     public RulesContentWidget(Font font, int x, int y, int width, int height, Component content) {
         super(x, y, width, height, content);
 
         this.font = font;
-        this.textWidth = Math.max(1, width - totalInnerPadding() - scrollbarWidth());
+        int textWidth = Math.max(1, width - totalInnerPadding() - scrollbarWidth());
         this.lines = font.split(content, textWidth);
     }
 
