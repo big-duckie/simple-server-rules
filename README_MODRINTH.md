@@ -1,31 +1,16 @@
-Simple Server Rules shows your server rules while a player is connecting, before the world loads. Players read the
-rules, tick a checkbox, and accept or decline. It works on Fabric and NeoForge for Minecraft 1.21.1.
+Simple Server Rules shows your server rules while a player is connecting, before the world loads. Players read the rules, tick a checkbox, and accept or decline. No more "Oh, I didn't see them."
+
+This really feels like a feature that Mojang should have in all versions of Minecraft.
 
 ![The server rules screen with a checkbox, Accept button, and Decline button](SCREENSHOT_URL)
 <!-- Screenshot: the rules screen shown while connecting to a server, with default text, checkbox unticked, Accept button greyed out -->
 
 ## What it does
 
-- Shows a rules screen during the connection process, before the player joins the world
-- Keeps the Accept button disabled until the player ticks the checkbox
-- Remembers each player's agreement, so returning players skip the screen
-- Asks everyone to agree again when you change the rules text
-- Disconnects players who decline, using your configured message
-- Lets you choose whether to require the mod, or allow players without it to join
-- Lets you change the title, rules text, checkbox label, and button labels
-
-## Installation
-
-This is a server and client mod. Install it on the server and on every client that connects.
-
-1. Download the build for your loader (Fabric or NeoForge).
-2. On Fabric, you'll also need Fabric API.
-3. Put the mod files in the server's `mods` folder.
-4. Put the same mod files in each client's `mods` folder.
-5. Start the server once to create `config/simple_server_rules-server.toml`.
-6. Set `enabled = true` in that file and restart the server.
-
-The mod does nothing until you set `enabled = true`.
+- Shows players a rules screen before they have connected to the server.
+- Remembers which players have agreed. Changing the text causes everyone to view it again.
+- Supports a custom decline disconnection message.
+- Allows you to set the mod as mandatory or optional.
 
 ## Configuration
 
