@@ -67,9 +67,9 @@ public final class SimpleServerRules {
     private static Component buildNoModMessage(RulesConfig rulesConfig) {
         return Component.literal(rulesConfig.noMod)
                 .append(Component.literal("\n"))
-                .append(Component.literal("https://modrinth.com/simple-server-rules")
+                .append(Component.literal("https://modrinth.com/mod/simple-server-rules")
                         .withStyle(style -> style.withUnderlined(true)
                                 .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,
-                                        "https://modrinth.com/simple-server-rules"))));
+                                        "https://modrinth.com/mod/simple-server-rules"))));
     }
 }
